@@ -78,6 +78,36 @@
 		width: 280px;
 	}
 
+	.logo-text,
+	.tagline-container,
+	.coding-badge-container {
+		width: 100%;
+	}
+	.logo-tagline-container .logo-text {
+		font-size: 4rem;
+	}
+
+	.logo-tagline-container > .logo-symbol-span {
+		font-size: 10rem;
+	}
+
+	.coding-badge-container {
+		padding: 10px 0;
+	}
+
+	.tagline-text {
+		text-align: center;
+		word-spacing: 10px;
+	}
+
+	.coding-badge {
+		height: 60px;
+		width: 60px;
+	}
+
+	.coding-badge > .badge-label {
+		display: none;
+	}
 	.brand-name {
 		margin-bottom: -20px;
 	}

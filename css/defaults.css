@@ -1,19 +1,113 @@
 :root {
 	--black: #000000;
+	--project-black2: #4d4d4f;
+
 	--white: #ffffff;
 	--ol: 1px solid white;
 	--olB: 1px solid blue;
 	--olY: 1px solid yellow;
 	--olR: 1px solid red;
+	--olO: 1px solid orange;
+	--olG: 1px solid green;
+
+	/* Project Colors; */
+	--project-black2: #212122;
 
 	--bg-color-main: #1c1c1c;
-	--rgb-bg-color-main: rgba(28, 28, 28, 0.8);
 	--font-color-main: #c0c8ca;
 	--contrast-light: #d4d8dd;
 	--contrast-dark: #4d4d4f;
 	--accent: #c11b17;
-	--logo-text: 'Bourjois', sans-serif;
 
+	/* Project Color RGBA */
+	--accent2: rgba(193, 27, 23, 0.8);
+	--accent3: rgba(193, 27, 23, 0.4);
+	--project-black3: rgba(20, 20, 20, 0.8);
+	--contrast-dark2: rgba(54, 54, 54, 0.8);
+
+	/* Contact Colors  */
+
+	--default-contact-containerBS:
+		inset 0 8px 8px -4px var(--accent), inset -8px 0 8px -4px var(--accent),
+		inset 0 -8px 8px -4px var(--accent), inset 8px 0 8px -4px var(--accent);
+
+	--googleBS:
+		inset 0 8px 8px -4px rgb(66, 133, 244), inset -8px 0 8px -4px rgb(234, 67, 53),
+		inset 0 -8px 8px -4px rgb(251, 188, 5), inset 8px 0 8px -4px rgb(52, 168, 83);
+
+	--whatsapp: #25d366;
+	--whatsappBS:
+		inset 0 8px 8px -4px var(--whatsapp), inset -8px 0 8px -4px var(--whatsapp),
+		inset 0 -8px 8px -4px var(--whatsapp), inset 8px 0 8px -4px var(--whatsapp);
+
+	--facebook: #4267b2;
+	--facebookBS:
+		inset 0 8px 8px -4px var(--facebook), inset -8px 0 8px -4px var(--facebook),
+		inset 0 -8px 8px -4px var(--facebook), inset 8px 0 8px -4px var(--facebook);
+
+	--instagram: #0095f6;
+	--instagramBS:
+		inset 0 8px 8px -4px rgb(245, 96, 64), inset -8px 0 8px -4px rgb(193, 53, 132),
+		inset 0 -8px 8px -4px rgb(131, 58, 180), inset 8px 0 8px -4px rgb(252, 175, 69);
+
+	--threads: #d4d8dd;
+	--threadsBS:
+		inset 0 8px 8px -4px var(--threads), inset -8px 0 8px -4px var(--threads),
+		inset 0 -8px 8px -4px var(--threads), inset 8px 0 8px -4px var(--threads);
+
+	/* Coding Skills Colors */
+	--html: #e34c26;
+	--css: #663399;
+	--js: #f7df1e;
+	--github: #464f58;
+
+	/* coding Skills box Shadows */
+	--htmlBS:
+		inset 0 8px 10px -5px var(--html), inset -8px 0 10px -5px var(--html),
+		inset 0 -8px 10px -5px var(--html), inset 8px 0 10px -5px var(--html);
+
+	--cssBS:
+		inset 0 8px 10px -5px var(--css), inset -8px 0 10px -5px var(--css),
+		inset 0 -8px 10px -5px var(--css), inset 8px 0 10px -5px var(--css);
+
+	--jsBS:
+		inset 0 8px 10px -5px var(--js), inset -8px 0 10px -5px var(--js),
+		inset 0 -8px 10px -5px var(--js), inset 8px 0 10px -5px var(--js);
+
+	--ghBS:
+		inset 0 8px 10px -5px var(--github), inset -8px 0 10px -5px var(--github),
+		inset 0 -8px 10px -5px var(--github), inset 8px 0 10px -5px var(--github);
+
+	/* Coding skills Hover Gradient Backgrounds */
+	--htmlGbg: linear-gradient(to right, var(--html), var(--black), var(--black), var(--black));
+
+	--cssGbg: linear-gradient(
+		to right,
+		var(--black),
+		var(--black),
+		var(--css),
+		var(--black),
+		var(--black),
+		var(--black)
+	);
+
+	--jsGbg: linear-gradient(
+		to left,
+		var(--black),
+		var(--black),
+		var(--js),
+		var(--black),
+		var(--black),
+		var(--black)
+	);
+
+	--githubGbg: linear-gradient(to left, var(--github), var(--black), var(--black), var(--black));
+
+	/* Logo Font */
+	--header-font: 'Marhey', sans-serif;
+	--pairing-font: 'Poppins', sans-serif;
+
+	/* Old Project Coding Glows (to be removed) */
 	--html-glow: #ff7817;
 	--css-glow: #1d75b8;
 	--js-glow: #ffc108;

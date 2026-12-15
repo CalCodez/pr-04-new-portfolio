@@ -1,0 +1,14 @@
+.logo-symbol-span {
+	animation: logo-pulse 4s ease-in-out infinite;
+}
+
+@keyframes logo-pulse {
+	0%,
+	100% {
+		opacity: 0.2;
+	}
+
+	50% {
+		opacity: 0.9;
+	}
+}

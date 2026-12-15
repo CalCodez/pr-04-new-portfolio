@@ -20,7 +20,7 @@
 	font-size: 80px;
 	text-shadow: 2px 2px 2px var(--black);
 	color: var(--font-color-main);
-	font-family: var(--logo-text);
+	font-family: var(--paring-font);
 	width: 80px;
 	text-align: center;
 	border-radius: 50%;
@@ -56,33 +56,114 @@
 	height: 100%;
 	width: 50%;
 	flex-direction: column;
-	justify-content: center;
-	outline: var(--olY);
+	justify-content: space-evenly;
 }
 
-/* ++Hero Section Container */
-
-.hero-intro-container {
-	width: 95%;
+/* ++Home Profile Picture Container */
+.profile-pic-wrapper {
 	height: 400px;
-	color: var(--font-color-main);
+	width: 400px;
+	box-shadow: var(--default-contact-containerBS);
+	border-radius: 50%;
+}
+
+.profile-pic-wrapper img {
+	width: 95%;
+	height: 95%;
+	object-fit: cover;
+	border-radius: 50%;
+}
+
+/* ++Logo Tagline Container Header*/
+.logo-tagline-container {
+	height: auto;
+	width: auto;
+	color: var(--accent);
+	text-shadow: 2px 3px 2px var(--black);
+	z-index: 3;
+	margin-bottom: 30px;
 	flex-direction: column;
 	outline: var(--ol);
 	position: relative;
 }
 
-.logo-symbol {
-	font-size: 10rem;
-	width: 100%;
+.logo-tagline-container .logo-text {
+	font-family: var(--header-font);
+	font-size: 6rem;
+	font-weight: 600;
+	color: var(--font-color-main);
 	text-align: center;
-	color: var(--accent);
-	position: absolute;
+	letter-spacing: 3px;
+	z-index: 3;
+	text-shadow: 8px 8px 3px var(--black);
 }
 
-.intro-text {
-	font-size: 2rem;
+/* !!Tagline Container */
+.tagline-text {
+	color: var(--font-color-main);
+	word-spacing: 50px;
+	font-size: 1.08rem;
+	z-index: 3;
+}
+
+.logo-tagline-container > .logo-symbol-span {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+	color: var(--accent);
+	font-size: 10rem;
+	text-shadow: 3px 8px 3px var(--black);
+	font-size: 15rem;
+}
+
+/* Logo Container */
+/* ++ Coding Badge Styles */
+.coding-badge-container {
+	width: 467px;
+	height: auto;
+	justify-content: space-around;
+	margin-bottom: 60px;
+	transition: all ease 0.8s;
+	position: relative;
+	padding: 20px 0;
+	border-radius: 15px;
+	z-index: 3;
+}
+
+.coding-badge {
+	height: 80px;
+	width: 80px;
+	flex-direction: column;
+	justify-content: space-around;
+	background: linear-gradient(90deg, var(--black), var(--project-black2), var(--black));
+	border-radius: 12px;
+}
+
+.coding-badge:hover {
+	transform: scale(1.08);
+}
+
+.coding-badge > .icon-container {
+	width: 100%;
+	height: 60%;
+	align-content: center;
 	text-align: center;
-	z-index: 2;
+}
+
+.coding-badge > .icon-container > .fa-brands {
+	font-size: 2rem;
+}
+
+.coding-badge > .badge-label {
+	height: 20%;
+	width: 80%;
+	font-size: 8px;
+	text-align: center;
+	align-content: center;
+	font-weight: 600;
+	letter-spacing: 1.5px;
+	font-family: var(--pairing-font);
 }
 
 .social-container {
@@ -145,35 +226,6 @@
 .social-link:hover .social-name-span {
 	visibility: visible;
 	top: -30px;
-}
-
-/* ++Home Profile Picture Container */
-.profile-pic-wrapper {
-	height: 400px;
-	width: 400px;
-	box-shadow: 2px 2px 20px 5px var(--accent);
-	border-radius: 50%;
-	border: 5px ridge var(--contrast-dark);
-}
-
-.profile-pic-wrapper img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	border-radius: 50%;
-}
-
-.brand-name {
-	width: 100%;
-	height: 100px;
-	text-align: center;
-	align-content: center;
-	color: var(--font-color-main);
-	font-size: 5rem;
-	text-shadow: 3px 3px 3px var(--black);
-	font-family: var(--logo-text);
-	letter-spacing: 8px;
-	outline: var(--ol);
 }
 
 /* **About Parent Wrapper */

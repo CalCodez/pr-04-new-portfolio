@@ -16,8 +16,8 @@ const flexActive = 'flex-active';
 const flexInactive = 'flex-inactive';
 
 //Generate Logo Symbol (</>)
-const logoSymbol = getById('logo-symbol');
-textContent(logoSymbol, `</>`);
+const logoSymbolSpan = getById('logo-symbol-span');
+textContent(logoSymbolSpan, `</>`);
 
 //Toggle Mobile Menu Vars and Function
 const mobileToggler = getById('mobile-menu-toggler');
@@ -113,6 +113,78 @@ const modalToggles = [
 	mainNavToggles[4],
 	mobileNavToggles[4],
 ];
+
+// Generate Coding Badge
+const codingBadge = [
+	{
+		label: 'HTML',
+		icon: 'fa-html5',
+		color: 'var(--html)',
+		boxShadow: 'var(--htmlBS)',
+		bgGradient: 'var(--htmlGbg)',
+	},
+	{
+		label: 'CSS',
+		icon: 'fa-css',
+		color: 'var(--css)',
+		boxShadow: 'var(--cssBS)',
+		bgGradient: 'var(--cssGbg)',
+	},
+	{
+		label: 'JavaScript',
+		icon: 'fa-js',
+		color: 'var(--js)',
+		boxShadow: 'var(--jsBS)',
+		bgGradient: 'var(--jsGbg)',
+	},
+	{
+		label: 'Git Hub',
+		icon: 'fa-github',
+		color: 'var(--github)',
+		boxShadow: 'var(--ghBS)',
+		bgGradient: 'var(--githubGbg)',
+	},
+];
+
+codingBadge.forEach((badge) => {
+	const codingBadgeContainer = getById('coding-badge-container');
+
+	//Create Coding Badge
+	const codingBadge = createElement('div');
+	addClass(codingBadge, 'coding-badge');
+	addClass(codingBadge, 'container');
+	appendChild(codingBadgeContainer, codingBadge);
+	codingBadge.style.boxShadow = badge.boxShadow;
+
+	//Create icon container
+	const iconContainer = createElement('div');
+	addClass(iconContainer, 'icon-container');
+	appendChild(codingBadge, iconContainer);
+
+	//Generate Coding Icons
+	const codingIcon = createElement('i');
+	addClass(codingIcon, 'fa-brands');
+	addClass(codingIcon, badge.icon);
+	appendChild(iconContainer, codingIcon);
+	codingIcon.style.color = badge.color;
+
+	//Create Coding Badge Label
+	const badgeLabel = createElement('span');
+	addClass(badgeLabel, 'badge-label');
+	textContent(badgeLabel, badge.label);
+	badgeLabel.style.color = badge.color;
+	appendChild(codingBadge, badgeLabel);
+
+	codingBadge.addEventListener('mouseover', () => {
+		codingBadgeContainer.style.boxShadow = badge.boxShadow;
+		codingBadgeContainer.style.background = badge.bgGradient;
+	});
+
+	codingBadge.addEventListener('mouseleave', () => {
+		codingBadgeContainer.style.boxShadow = 'none';
+		codingBadgeContainer.style.background = 'none';
+	});
+});
 
 const codeObj = {
 	html: {
