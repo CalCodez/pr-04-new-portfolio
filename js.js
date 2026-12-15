@@ -15,6 +15,10 @@ const keyup = 'keyup';
 const flexActive = 'flex-active';
 const flexInactive = 'flex-inactive';
 
+//Generate Logo Symbol (</>)
+const logoSymbol = getById('logo-symbol');
+textContent(logoSymbol, `</>`);
+
 //Toggle Mobile Menu Vars and Function
 const mobileToggler = getById('mobile-menu-toggler');
 const mobileMenu = getById('mobile-menu');
