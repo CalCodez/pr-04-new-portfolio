@@ -12,3 +12,65 @@
 		opacity: 0.9;
 	}
 }
+
+/* !!Contact Hover Transition */
+.contact-container a:hover,
+.mobile-nav a:hover {
+	transition: all ease-in 0.3s;
+	transform: scale(1.2);
+}
+
+.contact-icons-container > a:hover:has(.fa-google) {
+	box-shadow:
+		inset 0 8px 8px -4px rgb(66, 133, 244),
+		inset -8px 0 8px -4px rgb(234, 67, 53),
+		inset 0 -8px 8px -4px rgb(251, 188, 5),
+		inset 8px 0 8px -4px rgb(52, 168, 83);
+
+	border-color: var(--googleBorderColor);
+}
+
+.contact-icons-container > a:hover:has(.fa-whatsapp) {
+	color: var(--whatsapp);
+	box-shadow:
+		inset 0 8px 8px -4px var(--whatsapp),
+		inset -8px 0 8px -4px var(--whatsapp),
+		inset 0 -8px 8px -4px var(--whatsapp),
+		inset 8px 0 8px -4px var(--whatsapp);
+}
+
+.contact-icons-container > a:hover:has(.fa-facebook) {
+	color: #4267b2;
+	box-shadow:
+		inset 0 8px 8px -4px var(--facebook),
+		inset -8px 0 8px -4px var(--facebook),
+		inset 0 -8px 8px -4px var(--facebook),
+		inset 8px 0 8px -4px var(--facebook);
+}
+
+.contact-icons-container > a:hover:has(.fa-instagram) {
+	color: #0095f6;
+	box-shadow:
+		inset 0 8px 8px -4px rgb(245, 96, 64),
+		inset -8px 0 8px -4px rgb(193, 53, 132),
+		inset 0 -8px 8px -4px rgb(131, 58, 180),
+		inset 8px 0 8px -4px rgb(252, 175, 69);
+}
+
+.contact-icons-container > a:hover:has(.fa-threads) {
+	color: var(--contrast-light);
+	box-shadow:
+		inset 0 8px 8px -4px var(--threads),
+		inset -8px 0 8px -4px var(--threads),
+		inset 0 -8px 8px -4px var(--threads),
+		inset 8px 0 8px -4px var(--threads);
+}
+
+/* ++Default FLex */
+.flex-active {
+	display: flex;
+}
+
+.flex-inactive {
+	display: none;
+}

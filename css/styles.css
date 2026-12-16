@@ -596,171 +596,53 @@
 	transition-delay: visibility 1s;
 }
 
-.contact-parent-wrapper {
-	display: none;
+/* !!Contact Modal Styles  */
+.contact-container {
+	height: auto;
+	width: 95px;
 	flex-direction: column;
-}
-
-.contact-icon-wrapper {
-	width: 250px;
-	height: 100%;
-	justify-content: center;
-	align-items: center;
-	flex-direction: column;
-	justify-content: space-around;
-}
-
-.contact-link {
-	width: 150px;
-	height: 150px;
-	border-radius: 50%;
-	position: relative;
-	background-color: rgba(0, 0, 0, 0.5);
-}
-
-.contact-span {
-	width: 115px;
-	height: 40px;
 	position: absolute;
-	background: rgba(0, 0, 0, 0.5);
-	border-radius: 8px;
-	font-size: 1.2rem;
-	font-weight: 600;
-	color: var(--font-color-main);
-	visibility: hidden;
-	transition: all ease-in 0.2s;
-	border: 2px solid var(--contrast-light);
+	text-align: center;
+	background: rgba(0, 0, 0, 0.7);
+	box-shadow: inset 2px 2px 8px 2px var(--accent);
+	border-radius: 80px;
+	top: 150px;
+	right: 15px;
+	box-shadow: var(--default-contact-containerBS);
+	display: none;
+	z-index: 4;
+	padding: 30px 0;
 }
 
-.contact-link:nth-child(1) {
-	border: 2px solid #39569c;
-	color: #39569c;
-}
-
-.modal-fb-span {
-	background-color: rgba(57, 86, 156, 0.5);
-}
-
-.contact-link:nth-child(2) {
-	border-width: 2px;
-	border-style: solid;
-	color: var(--font-color-main);
-	border-color: #dd2a7b;
-	background: linear-gradient(50deg, #f9ce34, #dd2a7b, #6228d7);
-}
-
-.modal-ig-span {
-	background: linear-gradient(
-		50deg,
-		rgba(249, 206, 52, 0.7),
-		rgba(221, 42, 123, 0.9),
-		rgba(98, 40, 215, 0.8)
-	);
-	border: 2px solid #dd2a76;
-}
-
-.contact-link:nth-child(3) {
-	color: var(--font-color-main);
-	border: 2px solid var(--contrast-light);
-}
-
-.contact-link:nth-child(4) {
-	border-width: 2px;
-	border-style: solid;
-	border-top-color: #4263f4;
-	border-right-color: #0f9d58;
-	border-bottom-color: #f4b400;
-	border-left-color: #db4437;
-	color: #4263f4;
-}
-
-.modal-google-span {
-	background: rgba(255, 255, 255, 0.8);
+.contact-label {
 	color: var(--accent);
-	border-color: var(--accent);
+	margin: 15px 0;
+	padding: 5px 0;
+	font-size: 0.8rem;
+	width: 95%;
+	letter-spacing: 1.2px;
 }
 
-.contact-link > i {
-	font-size: 50px;
+.contact-icons-container,
+.social-icons-container {
+	height: auto;
+	width: auto;
+	justify-content: space-evenly;
+	margin-bottom: 6px;
+	flex-direction: column;
+	row-gap: 20px;
 }
 
-.contact-link:hover > .contact-span {
-	visibility: visible;
-}
-/* **Code Modal */
-
-.code-span {
-	width: 160px;
-	height: 160px;
-	border-radius: 50%;
-	display: flex;
-	place-content: center;
-	place-items: center;
-	position: relative;
-	transition: visibility ease-in 1s;
-	border-style: outset;
-	border-width: 2px;
-	background: conic-gradient(var(--bg-color-main), var(--black), var(--bg-color-main));
+.social-icons-container {
+	margin-bottom: 15px;
 }
 
-.code-name-span {
-	width: 120px;
-	height: 40px;
-	position: absolute;
-	background-color: rgba(0, 0, 0, 0.8);
-	color: var(--font-color-main);
-	font-size: 20px;
-	font-weight: 600;
-	border-radius: 5px;
-	transition: visibility ease-in-out 0.3s;
-	visibility: hidden;
-	padding: 8px;
-
-	border-style: outset;
-	border-width: 2px;
-}
-
-.code-span:nth-child(1),
-.code-span:nth-child(1) > span {
-	border-color: #ff4b00;
-	color: #ff4b00;
-}
-
-.code-span:nth-child(2),
-.code-span:nth-child(2) > span {
-	border-color: #1572b6;
-	color: #1572b6;
-}
-.code-span:nth-child(3),
-.code-span:nth-child(3) > span {
-	border-color: #a3a3a3;
-	color: #a3a3a3;
-}
-.code-span:nth-child(4),
-.code-span:nth-child(4) > span {
-	border-color: #ffc107;
-	color: #ffc107;
-}
-
-.code-span:nth-child(4) > span {
-	font-size: 16px;
-}
-
-.code-span > img {
-	width: 60%;
-	height: 60%;
-	object-fit: fill;
-}
-
-.code-span:hover .code-name-span {
-	visibility: visible;
-}
-
-/* ^^Default FLex */
-.flex-active {
-	display: flex;
-}
-
-.flex-inactive {
-	display: none;
+.contact-icons-container > a,
+.social-icons-container > a {
+	color: var(--accent);
+	height: 50px;
+	width: 50px;
+	align-content: center;
+	font-size: 25px;
+	border-radius: 8px;
 }

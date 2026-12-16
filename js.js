@@ -57,18 +57,13 @@ toggleMobileMenu(mobileToggler, mobileMenu);
 //Toggle Parent Containers Var and Function
 
 const mainNavToggles = selectAll('.nav-li');
-const [homeToggle, aboutToggle, skillsToggle, projectsToggle, contactToggle] = mainNavToggles;
+const [homeToggle, aboutToggle, skillsToggle, projectsToggle] = mainNavToggles;
 const navIcons = selectAll('.nav-icons');
-const [homeIcon, aboutIcon, skillsIcon, projectsIcon, contactIcon] = navIcons;
+const [homeIcon, aboutIcon, skillsIcon, projectsIcon] = navIcons;
 
 const mobileNavToggles = selectAll('.mobile-nav-li');
-const [
-	homeToggleMobile,
-	aboutToggleMobile,
-	skillsToggleMobile,
-	ProjectsToggleMobile,
-	contactToggleMobile,
-] = mobileNavToggles;
+const [homeToggleMobile, aboutToggleMobile, skillsToggleMobile, ProjectsToggleMobile] =
+	mobileNavToggles;
 
 const toggleHome = [mainNavToggles[0], mobileNavToggles[0]];
 const toggleAbout = [mainNavToggles[1], mobileNavToggles[1]];
@@ -78,7 +73,6 @@ const toggleContact = [mainNavToggles[4], mobileNavToggles[4]];
 const homeParent = getById('home-parent-wrapper');
 const aboutParent = getById('about-parent-wrapper');
 const projectsParent = getById('projects-parent-wrapper');
-const contactParent = getById('contact-parent-wrapper');
 
 const toggleParentContainers = (arr, targetContainer, cont2, cont3) => {
 	for (let toggler of arr) {
@@ -186,201 +180,7 @@ codingBadge.forEach((badge) => {
 	});
 });
 
-const codeObj = {
-	html: {
-		name: 'HTML',
-		logos: './assets/logos/html.png',
-		details: ['Boiler Plate', 'Styled Elements', 'Buttons', 'Forms', 'And More'],
-	},
-	css: {
-		name: 'CSS',
-		logos: './assets/logos/css.png',
-		details: ['Selectors', 'Animations', 'FlexBox', 'Media Queries', 'And More'],
-	},
-	github: {
-		name: 'GITHUB',
-		logos: './assets/logos/github.png',
-		details: ['Config', 'Pull', 'Commit', 'Push', 'And More'],
-	},
-	js: {
-		name: 'JAVASCRIPT',
-		logos: './assets/logos/javascript.png',
-		details: ['Data Types', 'Functions', 'Loops', 'Dom', 'And More'],
-	},
-};
-
-const { html, css, github, js } = codeObj;
-
 //CLose Modal Function
-
-const toggleCodeModal = (toggles) => {
-	const modalParentContainer = getById('modal-parent-container');
-	const modalActive = 'modal-active';
-	const modalParentExit = getById('modal-parent-exit');
-	const modalContentWrapper = createElement('div');
-	const closeCodeModalToggles = [modalParentContainer, modalParentExit];
-
-	//Code Toggle Arrays
-	let contentWrappers = [];
-	let nameSpans = [];
-	let imgsIcons = [];
-
-	for (let toggler of toggles) {
-		toggler.addEventListener(click, () => {
-			if (
-				toggler.id === modalToggles[0].id ||
-				(toggler.id === modalToggles[1].id && !modalParentContainer.classList.contains(modalActive))
-			) {
-				toggleClass(modalParentContainer, modalActive);
-				modalParentExit.style.display = 'block';
-
-				//create code span wrapper
-				addClass(modalContentWrapper, 'modal-content-wrapper');
-				addClass(modalContentWrapper, 'container');
-				appendChild(modalParentContainer, modalContentWrapper);
-
-				//create code (logos) spans, code name spans, img spans
-				for (let i = 0; i < 4; i++) {
-					contentWrappers.push(createElement('span')); //Spans = create 'a'
-					nameSpans.push(createElement('span'));
-					imgsIcons.push(createElement('img')); // imgs = create 'i'
-				}
-
-				//Add Classes to Code and Name Spans
-				for (let elms of contentWrappers) {
-					addClass(elms, 'code-span');
-					addClass(elms, 'container');
-					appendChild(modalContentWrapper, elms);
-				}
-
-				for (let elms of nameSpans) {
-					addClass(elms, 'code-name-span');
-					addClass(elms, 'container');
-				}
-
-				//Destructor And Append Elements
-				const [htmlCodeSpan, cssCodeSpan, gitHubCodeSpan, jsCodeSpan] = contentWrappers;
-				const [htmlNameSpan, cssNameSpan, gitHubNameSpan, jsNameSpan] = nameSpans;
-				const [htmlImg, cssImg, gitHubImg, jsImg] = imgsIcons;
-
-				//logoImages
-				htmlImg.src = html.logos;
-				cssImg.src = css.logos;
-				gitHubImg.src = github.logos;
-				jsImg.src = js.logos;
-
-				//logoNames
-				textContent(htmlNameSpan, html.name);
-				textContent(cssNameSpan, css.name);
-				textContent(gitHubNameSpan, github.name);
-				textContent(jsNameSpan, js.name);
-
-				//append Elms to Parent Containers
-				appendChild(htmlCodeSpan, htmlImg);
-				appendChild(htmlCodeSpan, htmlNameSpan);
-				appendChild(cssCodeSpan, cssImg);
-				appendChild(cssCodeSpan, cssNameSpan);
-				appendChild(gitHubCodeSpan, gitHubImg);
-				appendChild(gitHubCodeSpan, gitHubNameSpan);
-				appendChild(jsCodeSpan, jsImg);
-				appendChild(jsCodeSpan, jsNameSpan);
-			}
-			if (
-				toggler.id === modalToggles[2].id ||
-				(toggler.id === modalToggles[3].id && !modalParentContainer.classList.contains(modalActive))
-			) {
-				toggleClass(modalParentContainer, modalActive);
-				modalParentExit.style.display = 'block';
-				console.log();
-				appendChild(modalParentContainer, modalContentWrapper);
-				addClass(modalContentWrapper, 'modal-content-wrapper');
-				addClass(modalContentWrapper, 'container');
-
-				//create Contact link, icons, and spans
-				for (let i = 0; i < 4; i++) {
-					contentWrappers.push(createElement('a'));
-					nameSpans.push(createElement('span'));
-					imgsIcons.push(createElement('i'));
-				}
-
-				//Add Element Classes, Text, and href
-
-				for (let i of contentWrappers) {
-					addClass(i, 'contact-link');
-					appendChild(modalContentWrapper, i);
-
-					i.target = '_blank';
-				}
-				const [fbLink, igLink, threadsLink, googleLink] = contentWrappers;
-
-				fbLink.href = '#';
-				igLink.href = '#';
-				threadsLink.href = '#';
-				googleLink.href = '#contact-me';
-
-				for (let i of imgsIcons) {
-					addClass(i, 'fa-brands');
-				}
-				const [fbIcon, igIcon, threadsIcon, googleIcon] = imgsIcons;
-
-				addClass(fbIcon, 'fa-facebook');
-				addClass(igIcon, 'fa-instagram');
-				addClass(threadsIcon, 'fa-threads');
-				addClass(googleIcon, 'fa-google');
-
-				for (let i of nameSpans) {
-					addClass(i, 'contact-span');
-					addClass(i, 'container');
-				}
-				const [fbSpan, igSpan, threadsSpan, googleSpan] = nameSpans;
-
-				addClass(fbSpan, 'modal-fb-span');
-				addClass(igSpan, 'modal-ig-span');
-				addClass(googleSpan, 'modal-google-span');
-				textContent(fbSpan, 'Facebook');
-				textContent(igSpan, 'Instagram');
-				textContent(threadsSpan, 'Threads');
-				textContent(googleSpan, 'Gmail');
-
-				//Append Elements
-
-				appendChild(fbLink, fbIcon);
-				appendChild(fbLink, fbSpan);
-				appendChild(igLink, igIcon);
-				appendChild(igLink, igSpan);
-				appendChild(threadsLink, threadsIcon);
-				appendChild(threadsLink, threadsSpan);
-				appendChild(googleLink, googleIcon);
-				appendChild(googleLink, googleSpan);
-			}
-		});
-	}
-
-	const closeModalParent = (toggleArr) => {
-		for (let togglers of toggleArr) {
-			togglers.addEventListener(click, () => {
-				if (modalParentContainer.classList.contains(modalActive)) {
-					toggleClass(modalParentContainer, modalActive);
-					modalParentExit.style.display = 'none';
-
-					removeChild(modalParentContainer, modalContentWrapper);
-					//remove appended spans from modalContentWrapper
-					for (let elms of contentWrappers) {
-						removeChild(modalContentWrapper, elms);
-					}
-
-					//Clear arrays from generated elems
-					contentWrappers = [];
-					nameSpans = [];
-					imgsIcons = [];
-				}
-			});
-		}
-	};
-	closeModalParent(closeCodeModalToggles);
-};
-
-toggleCodeModal(modalToggles);
 
 //Project Card Obj
 
@@ -533,3 +333,104 @@ for (let target of links) {
 	target.target = '_blank';
 	target.alt = 'CalCodez Project Image Previews';
 }
+
+const contactToggle = getById('contact-toggle');
+const contactLabel = getById('contact-label');
+const contactLinks = selectAll('.contact-link');
+
+const contactLinksObj = [
+	{
+		contactName: 'Gmail',
+		link: contactLinks[0],
+		color: 'var(--accent)',
+		effects: 'var(--googleBS)',
+	},
+	{
+		contactName: 'WhatsApp',
+		link: contactLinks[1],
+		color: 'var(--whatsapp)',
+		effects: 'var(--whatsappBS)',
+	},
+	{
+		contactName: 'Facebook',
+		link: contactLinks[2],
+		color: 'var(--facebook)',
+		effects: 'var(--facebookBS)',
+	},
+	{
+		contactName: 'Instagram',
+		link: contactLinks[3],
+		color: 'var(--instagram)',
+		effects: 'var(--instagramBS)',
+	},
+	{
+		contactName: 'Threads',
+		link: contactLinks[4],
+		color: 'var(--threads)',
+		effects: 'var(--threadsBS)',
+	},
+];
+
+//Contact Icon Hover func
+const contactHoverLabelUpdate = (arr, parentContainer) => {
+	arr.forEach((links) => {
+		links.link.addEventListener('mouseover', () => {
+			textContent(contactLabel, links.contactName);
+			contactLabel.style.color = links.color;
+			parentContainer.style.boxShadow = links.effects;
+		});
+
+		links.link.addEventListener('mouseleave', () => {
+			textContent(contactLabel, 'Contact');
+			contactLabel.style.color = 'var(--accent)';
+			parentContainer.style.boxShadow = 'var(--default-contact-containerBS)';
+		});
+	});
+};
+
+const toggleContactContainer = (toggle) => {
+	toggle.addEventListener(click, () => {
+		const contactContainer = getById('contact-container');
+		//Toggle Open Contact Container
+		if (!contactContainer.classList.contains(flexActive)) {
+			toggleClass(contactContainer, flexActive);
+		} else {
+			toggleClass(contactContainer, flexActive);
+			textContent(contactLabel, 'Contact');
+		}
+
+		//Contact Icon hover effects function
+		contactHoverLabelUpdate(contactLinksObj, contactContainer);
+
+		// //Toggle Close Contact Container
+		contactContainer.addEventListener(click, () => {
+			if (contactContainer.classList.contains(flexActive)) {
+				toggleClass(contactContainer, flexActive);
+				textContent(contactLabel, 'Contact');
+				contactLabel.style.color = 'var(--accent)';
+				contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
+			}
+		});
+
+		contactContainer.addEventListener('mouseleave', () => {
+			if (contactContainer.classList.contains(flexActive)) {
+				setTimeout(() => {
+					toggleClass(contactContainer, flexActive);
+					textContent(contactLabel, 'Contact');
+					contactLabel.style.color = 'var(--accent)';
+					contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
+				}, 300);
+			}
+		});
+
+		window.addEventListener(keyup, (e) => {
+			if (e.key === 'Escape' && contactContainer.classList.contains(flexActive)) {
+				toggleClass(contactContainer, flexActive);
+				textContent(contactLabel, 'Contact');
+				contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
+			}
+		});
+	});
+};
+
+toggleContactContainer(contactToggle);
