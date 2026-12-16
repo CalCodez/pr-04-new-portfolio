@@ -419,4 +419,6 @@ const toggleContactContainer = (toggle) => {
 	});
 };
 
+const mobileContactToggle = getById('contact-modal-toggle-mobile');
 toggleContactContainer(contactToggle);
+toggleContactContainer(mobileContactToggle);
