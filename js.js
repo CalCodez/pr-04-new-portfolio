@@ -19,11 +19,6 @@ const flexInactive = 'flex-inactive';
 const logoSymbolSpan = getById('logo-symbol-span');
 const sideNavLogo = getById('side-nav-logo');
 textContent(logoSymbolSpan, `</>`);
-textContent(sideNavLogo, `</>`);
-
-const sideNavLogoLetter = createElement('span');
-textContent(sideNavLogoLetter, `C`);
-appendChild(sideNavLogo, sideNavLogoLetter);
 
 //Toggle Mobile Menu Vars and Function
 const mobileToggler = getById('mobile-menu-toggler');
@@ -63,18 +58,16 @@ toggleMobileMenu(mobileToggler, mobileMenu);
 //Toggle Parent Containers Var and Function
 
 const mainNavToggles = selectAll('.nav-li');
-const [homeToggle, aboutToggle, skillsToggle, projectsToggle] = mainNavToggles;
+const [homeToggle, aboutToggle, projectsToggle] = mainNavToggles;
 const navIcons = selectAll('.nav-icons');
-const [homeIcon, aboutIcon, skillsIcon, projectsIcon] = navIcons;
+const [homeIcon, aboutIcon, projectsIcon] = navIcons;
 
 const mobileNavToggles = selectAll('.mobile-nav-li');
-const [homeToggleMobile, aboutToggleMobile, skillsToggleMobile, ProjectsToggleMobile] =
-	mobileNavToggles;
+const [homeToggleMobile, aboutToggleMobile, ProjectsToggleMobile] = mobileNavToggles;
 
 const toggleHome = [mainNavToggles[0], mobileNavToggles[0]];
 const toggleAbout = [mainNavToggles[1], mobileNavToggles[1]];
-const toggleProjects = [mainNavToggles[3], mobileNavToggles[3]];
-const toggleContact = [mainNavToggles[4], mobileNavToggles[4]];
+const toggleProjects = [mainNavToggles[2], mobileNavToggles[2]];
 
 const homeParent = getById('home-parent-wrapper');
 const aboutParent = getById('about-parent-wrapper');
@@ -185,8 +178,6 @@ codingBadge.forEach((badge) => {
 		codingBadgeContainer.style.background = 'none';
 	});
 });
-
-//CLose Modal Function
 
 //Project Card Obj
 
@@ -415,17 +406,6 @@ const toggleContactContainer = (toggle) => {
 				textContent(contactLabel, 'Contact');
 				contactLabel.style.color = 'var(--accent)';
 				contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
-			}
-		});
-
-		contactContainer.addEventListener('mouseleave', () => {
-			if (contactContainer.classList.contains(flexActive)) {
-				setTimeout(() => {
-					toggleClass(contactContainer, flexActive);
-					textContent(contactLabel, 'Contact');
-					contactLabel.style.color = 'var(--accent)';
-					contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
-				}, 300);
 			}
 		});
 

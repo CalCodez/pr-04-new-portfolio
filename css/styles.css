@@ -19,25 +19,13 @@
 .side-nav-logo {
 	color: var(--accent);
 	position: relative;
-	height: 100px;
-	width: 100px;
+	height: 80px;
+	width: 80px;
 	text-align: center;
-	font-size: 40px;
+	font-size: 80px;
 	align-items: center;
 	text-shadow: 2px 2px 8px var(--black);
-}
-
-.side-nav-logo > span {
-	font-size: 70px;
-	height: 90%;
-	width: 100%;
-	text-shadow: 2px 3px 5px var(--black);
-	color: var(--font-color-main);
-	z-index: 1;
-	position: absolute;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	font-weight: bold;
 }
 
 #contact-toggle {
