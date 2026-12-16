@@ -1,8 +1,4 @@
 @media (max-width: 1024px) {
-	#mobile-menu-toggler {
-		display: flex;
-		color: var(--font-color-main);
-	}
 	.nav-side-bar {
 		display: none;
 	}
@@ -26,13 +22,17 @@
 	}
 }
 
-@media (max-width: 820px) and (min-width: 468px) {
-	.home-parent-wrapper {
-		flex-direction: column-reverse;
+@media (max-width: 820px) {
+	html,
+	body {
+		padding: 0;
+		height: fit-content;
+		outline: var(--ol);
+		margin: auto;
 	}
 
-	.home-parent-wrapper > div {
-		width: 80%;
+	.parent-wrapper {
+		flex-direction: column;
 	}
 
 	.profile-pic-container {
@@ -53,15 +53,6 @@
 }
 
 @media (max-width: 467px) {
-	html,
-	body {
-		padding: 0;
-	}
-
-	body {
-		height: auto;
-	}
-
 	.home-parent-wrapper {
 		flex-direction: column-reverse;
 		height: 100%;

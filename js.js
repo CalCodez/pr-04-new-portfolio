@@ -20,43 +20,6 @@ const logoSymbolSpan = getById('logo-symbol-span');
 const sideNavLogo = getById('side-nav-logo');
 textContent(logoSymbolSpan, `</>`);
 
-//Toggle Mobile Menu Vars and Function
-const mobileToggler = getById('mobile-menu-toggler');
-const mobileMenu = getById('mobile-menu');
-const activeMenu = 'mobile-menu-active';
-const mobileNav = select('.mobile-nav');
-
-const toggleMobileMenu = (toggler, menu) => {
-	toggler.addEventListener(click, () => {
-		if (!menu.classList.contains(activeMenu)) {
-			toggleClass(menu, activeMenu);
-			setTimeout(() => {
-				toggleClass(mobileNav, flexActive);
-			}, 300);
-		} else {
-			toggleClass(menu, activeMenu);
-			toggleClass(mobileNav, flexActive);
-		}
-	});
-
-	menu.addEventListener(click, () => {
-		if (menu.classList.contains(activeMenu)) {
-			toggleClass(menu, activeMenu);
-			toggleClass(mobileNav, flexActive);
-		}
-	});
-
-	window.addEventListener(keyup, () => {
-		if (event.key === 'Escape' && menu.classList.contains(activeMenu)) {
-			toggleClass(menu, activeMenu);
-			toggleClass(mobileNav, flexActive);
-		}
-	});
-};
-toggleMobileMenu(mobileToggler, mobileMenu);
-
-//Toggle Parent Containers Var and Function
-
 const mainNavToggles = selectAll('.nav-li');
 const [homeToggle, aboutToggle, projectsToggle] = mainNavToggles;
 const navIcons = selectAll('.nav-icons');
@@ -419,6 +382,6 @@ const toggleContactContainer = (toggle) => {
 	});
 };
 
-const mobileContactToggle = getById('contact-modal-toggle-mobile');
+const mobileContactToggle = getById('contact-mobile-toggle');
 toggleContactContainer(contactToggle);
 toggleContactContainer(mobileContactToggle);
