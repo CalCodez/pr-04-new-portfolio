@@ -94,10 +94,14 @@
 	border-radius: 50%;
 }
 
-/* **Logo Tagline Container Header*  (Make new use new class and styles)*/
-.tagline-symbol-container-1 {
-	outline: var(--olO);
+.name-text {
+	color: var(--accent2);
+	text-shadow: 2px 2px 2px var(--black2);
+	font-size: 2rem;
+	font-family: var(--header-font);
+	text-align: center;
 }
+
 .logo-tagline-container {
 	height: auto;
 	width: auto;
