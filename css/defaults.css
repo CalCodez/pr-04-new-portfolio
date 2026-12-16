@@ -147,12 +147,17 @@ body {
 	display: flex;
 	max-width: 1400px;
 	background-color: var(--bg-color-main);
-	box-shadow: var(--default-contact-containerBS);
 	width: 100%;
 	height: 90vh;
 	box-sizing: content-box;
 	position: relative;
 	margin-top: 30px;
+
+	box-shadow:
+		inset 0 8px 8px -4px var(--black),
+		inset -8px 0 8px -4px var(--black),
+		inset 0 -8px 8px -4px var(--black),
+		inset 8px 0 8px -4px var(--black);
 }
 .parent-wrapper {
 	width: 92%;
@@ -228,7 +233,6 @@ body {
 	);
 	z-index: 6;
 	padding: 8px;
-
 	transition: height ease-in-out 0.5s;
 }
 

@@ -17,7 +17,13 @@ const flexInactive = 'flex-inactive';
 
 //Generate Logo Symbol (</>)
 const logoSymbolSpan = getById('logo-symbol-span');
+const sideNavLogo = getById('side-nav-logo');
 textContent(logoSymbolSpan, `</>`);
+textContent(sideNavLogo, `</>`);
+
+const sideNavLogoLetter = createElement('span');
+textContent(sideNavLogoLetter, `C`);
+appendChild(sideNavLogo, sideNavLogoLetter);
 
 //Toggle Mobile Menu Vars and Function
 const mobileToggler = getById('mobile-menu-toggler');
