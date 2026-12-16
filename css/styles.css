@@ -630,7 +630,7 @@
 	background: rgba(0, 0, 0, 0.7);
 	box-shadow: inset 2px 2px 8px 2px var(--accent);
 	border-radius: 80px;
-	top: 150px;
+	top: 20px;
 	right: 15px;
 	box-shadow: var(--default-contact-containerBS);
 	display: none;
