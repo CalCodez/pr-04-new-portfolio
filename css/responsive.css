@@ -2,14 +2,6 @@
 	.nav-side-bar {
 		display: none;
 	}
-	.mobile-menu {
-		width: 100%;
-	}
-
-	.nav-parent-wrapper > div {
-		width: 100%;
-		height: fit-content;
-	}
 
 	.parent-wrapper {
 		width: 100%;
@@ -26,9 +18,13 @@
 	html,
 	body {
 		padding: 0;
-		height: fit-content;
+		height: 100dvh;
 		outline: var(--ol);
 		margin: auto;
+	}
+
+	.home-parent-wrapper > div {
+		width: 100%;
 	}
 
 	.parent-wrapper {
@@ -53,11 +49,11 @@
 }
 
 @media (max-width: 467px) {
-	.home-parent-wrapper {
+	/* .home-parent-wrapper {
 		flex-direction: column-reverse;
 		height: 100%;
 		width: 100%;
-	}
+	} */
 
 	.home-parent-wrapper > div {
 		width: 100%;

@@ -8,6 +8,7 @@
 	width: 50%;
 	flex-direction: column;
 	justify-content: space-evenly;
+	outline: var(--ol);
 }
 
 /* ++Home Profile Picture Container */

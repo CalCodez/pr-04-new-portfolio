@@ -161,7 +161,7 @@ body {
 }
 
 .mobile-menu {
-	display: flex;
+	display: inline-flex;
 	height: 60px;
 	width: 310px;
 	position: absolute;
@@ -171,7 +171,7 @@ body {
 	z-index: 5;
 	background-color: var(--project-black3);
 	box-shadow: inset 2px -2px 10px 2px var(--black);
-	bottom: 30px;
+	bottom: 10px;
 }
 
 .mobile-nav-li {
