@@ -15,6 +15,11 @@ const keyup = 'keyup';
 const flexActive = 'flex-active';
 const flexInactive = 'flex-inactive';
 
+//Generate Name Span
+const nameSpan = getById('name-span');
+textContent(nameSpan, `<Calvin>  <Colbert/>`);
+addClass(nameSpan, 'name-text');
+
 //Generate Logo Symbol (</>)
 const logoSymbolSpan = getById('logo-symbol-span');
 const sideNavLogo = getById('side-nav-logo');
@@ -61,8 +66,19 @@ toggleParentContainers(toggleAbout, aboutParent, projectsParent, homeParent);
 toggleParentContainers(toggleProjects, projectsParent, homeParent, aboutParent);
 toggleParentContainers(toggleHome, homeParent, projectsParent, aboutParent);
 
-//Skills Modal Vars and Function
+//All toggles to close active coding and contact containers
+function closeActiveCodingAndContactContainer(arr) {
+	for (let toggles of arr) {
+		toggles.addEventListener(click, () => {
+			closeContactContainer();
+			closeCodingBadgeContainer();
+		});
+	}
+}
+closeActiveCodingAndContactContainer(mainNavToggles);
+closeActiveCodingAndContactContainer(mobileNavToggles);
 
+//Skills Modal Vars and Function
 const modalToggles = [
 	mainNavToggles[2],
 	mobileNavToggles[2],
@@ -70,80 +86,11 @@ const modalToggles = [
 	mobileNavToggles[4],
 ];
 
-// Generate Coding Badge
-const codingBadge = [
-	{
-		label: 'HTML',
-		icon: 'fa-html5',
-		color: 'var(--html)',
-		boxShadow: 'var(--htmlBS)',
-		bgGradient: 'var(--htmlGbg)',
-	},
-	{
-		label: 'CSS',
-		icon: 'fa-css',
-		color: 'var(--css)',
-		boxShadow: 'var(--cssBS)',
-		bgGradient: 'var(--cssGbg)',
-	},
-	{
-		label: 'JavaScript',
-		icon: 'fa-js',
-		color: 'var(--js)',
-		boxShadow: 'var(--jsBS)',
-		bgGradient: 'var(--jsGbg)',
-	},
-	{
-		label: 'Git Hub',
-		icon: 'fa-github',
-		color: 'var(--github)',
-		boxShadow: 'var(--ghBS)',
-		bgGradient: 'var(--githubGbg)',
-	},
-];
-
-codingBadge.forEach((badge) => {
-	const codingBadgeContainer = getById('coding-badge-container');
-
-	//Create Coding Badge
-	const codingBadge = createElement('div');
-	addClass(codingBadge, 'coding-badge');
-	addClass(codingBadge, 'container');
-	appendChild(codingBadgeContainer, codingBadge);
-	codingBadge.style.boxShadow = badge.boxShadow;
-
-	//Create icon container
-	const iconContainer = createElement('div');
-	addClass(iconContainer, 'icon-container');
-	appendChild(codingBadge, iconContainer);
-
-	//Generate Coding Icons
-	const codingIcon = createElement('i');
-	addClass(codingIcon, 'fa-brands');
-	addClass(codingIcon, badge.icon);
-	appendChild(iconContainer, codingIcon);
-	codingIcon.style.color = badge.color;
-
-	//Create Coding Badge Label
-	const badgeLabel = createElement('span');
-	addClass(badgeLabel, 'badge-label');
-	textContent(badgeLabel, badge.label);
-	badgeLabel.style.color = badge.color;
-	appendChild(codingBadge, badgeLabel);
-
-	codingBadge.addEventListener('mouseover', () => {
-		codingBadgeContainer.style.boxShadow = badge.boxShadow;
-		codingBadgeContainer.style.background = badge.bgGradient;
-	});
-
-	codingBadge.addEventListener('mouseleave', () => {
-		codingBadgeContainer.style.boxShadow = 'none';
-		codingBadgeContainer.style.background = 'none';
-	});
-});
+//Menus (Side Menu / Mobile Menu)
+const navSideBar = getById('nav-side-bar');
+const mobileMenu = getById('mobile-menu');
 
 //Project Card Obj
-
 const projectCards = {
 	calTube: {
 		title: 'CalTube',
@@ -294,6 +241,121 @@ for (let target of links) {
 	target.alt = 'CalCodez Project Image Previews';
 }
 
+// Generate Coding Badge
+const codingBadge = [
+	{
+		label: 'HTML',
+		icon: 'fa-html5',
+		color: 'var(--html)',
+		boxShadow: 'var(--htmlBS)',
+		bgGradient: 'var(--htmlGbg)',
+	},
+	{
+		label: 'CSS',
+		icon: 'fa-css',
+		color: 'var(--css)',
+		boxShadow: 'var(--cssBS)',
+		bgGradient: 'var(--cssGbg)',
+	},
+	{
+		label: 'JavaScript',
+		icon: 'fa-js',
+		color: 'var(--js)',
+		boxShadow: 'var(--jsBS)',
+		bgGradient: 'var(--jsGbg)',
+	},
+	{
+		label: 'Git Hub',
+		icon: 'fa-github',
+		color: 'var(--github)',
+		boxShadow: 'var(--ghBS)',
+		bgGradient: 'var(--githubGbg)',
+	},
+];
+
+codingBadge.forEach((badge) => {
+	const codingBadgeContainer = getById('coding-badge-container');
+
+	//Create Coding Badge
+	const codingBadge = createElement('div');
+	addClass(codingBadge, 'coding-badge');
+	addClass(codingBadge, 'container');
+	appendChild(codingBadgeContainer, codingBadge);
+	codingBadge.style.boxShadow = badge.boxShadow;
+
+	//Create icon container
+	const iconContainer = createElement('div');
+	addClass(iconContainer, 'icon-container');
+	appendChild(codingBadge, iconContainer);
+
+	//Generate Coding Icons
+	const codingIcon = createElement('i');
+	addClass(codingIcon, 'fa-brands');
+	addClass(codingIcon, badge.icon);
+	appendChild(iconContainer, codingIcon);
+	codingIcon.style.color = badge.color;
+
+	//Create Coding Badge Label
+	const badgeLabel = createElement('span');
+	addClass(badgeLabel, 'badge-label');
+	textContent(badgeLabel, badge.label);
+	badgeLabel.style.color = badge.color;
+	appendChild(codingBadge, badgeLabel);
+
+	//Coding Badge Hover Effects
+	codingBadge.addEventListener('mouseover', () => {
+		codingBadgeContainer.style.boxShadow = badge.boxShadow;
+		codingBadgeContainer.style.background = badge.bgGradient;
+	});
+
+	codingBadge.addEventListener('mouseleave', () => {
+		codingBadgeContainer.style.boxShadow = 'none';
+		codingBadgeContainer.style.background = 'none';
+	});
+});
+
+//Skills Toggle -> Coding Badge Container
+const skillsToggles = Array.of(getById('skills-toggle'), getById('mobile-skills-toggle'));
+
+skillsToggles.forEach((toggle) => {
+	const codingBadgeContainer = getById('coding-badge-container');
+	const contactContainer = getById('contact-container');
+	toggle.addEventListener(click, () => {
+		if (
+			!codingBadgeContainer.classList.contains(flexActive) &&
+			!contactContainer.classList.contains(flexActive)
+		) {
+			toggleClass(codingBadgeContainer, flexActive);
+		} else if (
+			!codingBadgeContainer.classList.contains(flexActive) &&
+			contactContainer.classList.contains(flexActive)
+		) {
+			toggleClass(codingBadgeContainer, flexActive);
+			closeContactContainer();
+		} else {
+			toggleClass(codingBadgeContainer, flexActive);
+		}
+	});
+
+	codingBadgeContainer.addEventListener(click, () => {
+		closeCodingBadgeContainer();
+	});
+
+	window.addEventListener(keyup, (e) => {
+		if (e.key === 'Escape' && codingBadgeContainer.classList.contains(flexActive)) {
+			closeCodingBadgeContainer();
+		}
+	});
+});
+
+//Close Coding Badge Container Func
+function closeCodingBadgeContainer() {
+	const codingBadgeContainer = getById('coding-badge-container');
+	if (codingBadgeContainer.classList.contains(flexActive)) {
+		toggleClass(codingBadgeContainer, flexActive);
+	}
+}
+
 const contactToggle = getById('contact-toggle');
 const contactLabel = getById('contact-label');
 const contactLinks = selectAll('.contact-link');
@@ -351,12 +413,22 @@ const contactHoverLabelUpdate = (arr, parentContainer) => {
 const toggleContactContainer = (toggle) => {
 	toggle.addEventListener(click, () => {
 		const contactContainer = getById('contact-container');
+		const codingBadgeContainer = getById('coding-badge-container');
 		//Toggle Open Contact Container
-		if (!contactContainer.classList.contains(flexActive)) {
+		if (
+			!contactContainer.classList.contains(flexActive) &&
+			!codingBadgeContainer.classList.contains(flexActive)
+		) {
 			toggleClass(contactContainer, flexActive);
-		} else {
+		} else if (
+			!contactContainer.classList.contains(flexActive) &&
+			codingBadgeContainer.classList.contains(flexActive)
+		) {
+			closeCodingBadgeContainer();
 			toggleClass(contactContainer, flexActive);
 			textContent(contactLabel, 'Contact');
+		} else {
+			closeContactContainer();
 		}
 
 		//Contact Icon hover effects function
@@ -364,12 +436,7 @@ const toggleContactContainer = (toggle) => {
 
 		// //Toggle Close Contact Container
 		contactContainer.addEventListener(click, () => {
-			if (contactContainer.classList.contains(flexActive)) {
-				toggleClass(contactContainer, flexActive);
-				textContent(contactLabel, 'Contact');
-				contactLabel.style.color = 'var(--accent)';
-				contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
-			}
+			closeContactContainer();
 		});
 
 		window.addEventListener(keyup, (e) => {
@@ -381,6 +448,17 @@ const toggleContactContainer = (toggle) => {
 		});
 	});
 };
+
+//Close Contact Container Func
+function closeContactContainer() {
+	const contactContainer = getById('contact-container');
+	if (contactContainer.classList.contains(flexActive)) {
+		toggleClass(contactContainer, flexActive);
+		textContent(contactLabel, 'Contact');
+		contactLabel.style.color = 'var(--accent)';
+		contactContainer.style.boxShadow = 'var(--default-contact-containerBS)';
+	}
+}
 
 const mobileContactToggle = getById('contact-mobile-toggle');
 toggleContactContainer(contactToggle);

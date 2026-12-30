@@ -26,18 +26,17 @@
 			<li class="mobile-nav-li"><i class="fa-solid fa-home"></i></li>
 			<li class="mobile-nav-li"><i class="fa-solid fa-info"></i></li>
 			<li class="mobile-nav-li"><i class="fa-solid fa-project-diagram"></i></li>
+			<li id="mobile-skills-toggle" class="mobile-nav-li"><i class="fa-solid fa-code"></i></li>
 			<li class="mobile-nav-li" id="contact-mobile-toggle">
 				<i class="fa-solid fa-user"></i>
 			</li>
 		</nav>
 
-		<div class="container nav-side-bar">
-			<li id="side-nav-logo" class="side-nav-logo container">C</li>
-
+		<div id="nav-side-bar" class="container nav-side-bar">
 			<li class="nav-li"><i class="fa-solid fa-home nav-icons color-class"></i> HOME</li>
 			<li class="nav-li"><i class="fa-solid fa-info nav-icons"></i>ABOUT</li>
-
 			<li class="nav-li"><i class="fa-solid fa-project-diagram nav-icons"></i> PROJECTS</li>
+			<li id="skills-toggle" class="nav-li"><i class="fa-solid fa-code"></i>SKILLS</li>
 			<li id="contact-toggle" class="nav-li cta-btn"><i class="fa-solid fa-user"></i> CONTACT</li>
 		</div>
 		<!-- ++Home Parent -->
@@ -46,18 +45,10 @@
 				<div class="profile-pic-wrapper container">
 					<img src="./assets/images/CalvinC_One.jpg" alt="Calvin Colbert" />
 				</div>
-
-				<!-- **Logo Tagline Container Header*  (Make new use new class and styles) -->
-				<div class="tagline-symbol-container-1 container">
-					<!-- <span id="logo-symbol" class="logo-symbol"></span> -->
-					<!-- <p class="name-text">
-						Calvin Cortez Colbert <br />
-						PlaceHolder Text
-					</p> -->
-				</div>
+				<span id="name-span" class="name-span"></span>
 			</div>
 
-			<div class="container hero-section">
+			<div class="container logo-tagline-coding-container">
 				<div class="logo-tagline-container container">
 					<h1 class="logo-text">CalCodez</h1>
 
@@ -65,10 +56,6 @@
 
 					<h2 class="tagline-text">Imagine Design Create Develop</h2>
 				</div>
-
-				<!-- ++Coding Badge Container -->
-
-				<div id="coding-badge-container" class="coding-badge-container container"></div>
 			</div>
 		</div>
 
@@ -414,6 +401,9 @@
 				</div>
 			</div>
 		</div>
+
+		<!-- ++Coding Badge Container -->
+		<div id="coding-badge-container" class="coding-badge-container container"></div>
 
 		<!-- !!Contact Modal -->
 		<div id="contact-container" class="contact-container container">

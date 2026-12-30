@@ -79,10 +79,10 @@
 		inset 0 -8px 10px -5px var(--github), inset 8px 0 10px -5px var(--github);
 
 	/* Coding skills Hover Gradient Backgrounds */
-	--htmlGbg: linear-gradient(to right, var(--html), var(--black), var(--black), var(--black));
+	--htmlGbg: linear-gradient(to bottom, var(--html), var(--black), var(--black), var(--black));
 
 	--cssGbg: linear-gradient(
-		to right,
+		to bottom,
 		var(--black),
 		var(--black),
 		var(--css),
@@ -92,7 +92,7 @@
 	);
 
 	--jsGbg: linear-gradient(
-		to left,
+		to top,
 		var(--black),
 		var(--black),
 		var(--js),
@@ -101,7 +101,7 @@
 		var(--black)
 	);
 
-	--githubGbg: linear-gradient(to left, var(--github), var(--black), var(--black), var(--black));
+	--githubGbg: linear-gradient(to top, var(--github), var(--black), var(--black), var(--black));
 
 	/* Logo Font */
 	--header-font: 'Marhey', sans-serif;
